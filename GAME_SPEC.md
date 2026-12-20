@@ -1,0 +1,7 @@
+# Nexo — especificação v0.1.0
+Jogo original de ligação e gestão de opções, com arte geométrica própria e identidade da buedaedgy. Dois jogadores, grelha 5×5, 24 peças distintas, 4 atributos (forma ternária, material, altura, núcleo binários). Cada oferta apresenta exatamente duas peças distintas (uma quando resta apenas uma). O adversário coloca uma; a outra regressa à reserva. O jogador que colocou é o próximo a oferecer. Vitória automática em quatro posições contíguas com pelo menos dois atributos comuns; empate quando a reserva termina. Reinício alterna quem oferece primeiro. Controlos por clique, toque ou teclado (Tab/Enter/Espaço). Três níveis de IA heurística; sem alegação de jogo ótimo.
+
+## Estado e contrato
+O motor não depende de DOM, armazenamento ou rede. Estado público: board, pool, offered, turn, phase, winner, winning, history. Ações: {type:"offer",ids:[id,id]}, {type:"place",id,cell}. apply(state,action,actor) valida turno, fase e peças. replay(start,history) reconstrói a partida.
+
+Numa futura integração, o OS fornece conta, sala privada de dois participantes, retorno, sessão e backend autoritativo. O servidor deverá executar a mesma transição pura, validar ator, roster, versão e partida sob lock e publicar apenas resultados validados. O cliente não pode escrever XP nem resultados de conta. Retoma local por histórico; reconexão online por snapshot confirmado pelo servidor. Nenhum endpoint novo nem alteração de base de dados nesta versão.
